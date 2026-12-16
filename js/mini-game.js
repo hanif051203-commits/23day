@@ -1,7 +1,5 @@
-const key='chapters-hearts-v2';
-let found=new Set();
+const found=new Set();
 let celebrated=false;
-try{const ids=JSON.parse(localStorage.getItem(key)||'[]');found=new Set(ids.filter(id=>Number.isInteger(id)&&id>=0&&id<23));}catch{}
 function score(){
   fill('#heartCount','♡ '+found.size+' / 23');fill('#prize',found.size===23?config.secret:found.size+' dari 23 hati ditemukan.');
 }
@@ -18,13 +16,13 @@ function celebrateCompletion(){
 }
 for(let id=0;id<23;id++){
   const section=sections[id%sections.length];
-  const heart=node('button',found.has(id)?'♥':'♡',section);heart.className='foundHeart';heart.disabled=found.has(id);
+  const heart=node('button','♡',section);heart.className='foundHeart';heart.disabled=false;
+  heart.setAttribute('autocomplete','off');
   heart.setAttribute('aria-label','Hati tersembunyi '+(id+1));
   heart.style.setProperty('--side', (id%2 ? 90 : 2)+'%');
   heart.style.setProperty('--height', (id<11 ? 8 : id===22 ? 54 : 88)+'%');
   heart.onclick=()=>{
     found.add(id);heart.disabled=true;heart.textContent='♥';burst(heart,true);
-    try{localStorage.setItem(key,JSON.stringify([...found]));}catch{}
     score();celebrateCompletion();
   };
 }
